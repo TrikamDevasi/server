@@ -16,6 +16,15 @@ const posts=[
 app.get("/users", (req, res) => {
     res.send(users);
   });
+app.get("/users/:id", (req, res) => {
+    const userId = parseInt(req.params.id);
+    const user = users.find(u => u.id === userId);
+    if (user) {
+      res.send(user);
+    } else {
+      res.status(404).send("User not found");
+    }
+  });
 app.get("/posts", (req, res) => {
     res.send(posts);
   });
